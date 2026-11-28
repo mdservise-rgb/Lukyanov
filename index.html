@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Школа сёрфинга ВОЛНА — уроки сёрфинга и SUP для новичков и профи. Поймай свою волну вместе с лучшими инструкторами.">
+<meta name="theme-color" content="#05121a">
+<title>ВОЛНА — школа сёрфинга и SUP. Поймай свою волну</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05121a;
+    --bg-2:#0a1c27;
+    --bg-3:#0d2633;
+    --line:rgba(20,241,217,0.15);
+    --text:#e6f7f5;
+    --muted:#8aa3a8;
+    --accent:#14f1d9;
+    --accent-2:#00b8a9;
+    --accent-glow:rgba(20,241,217,0.35);
+    --danger:#ff5c7a;
+    --radius:18px;
+    --max:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background:
+      radial-gradient(1000px 600px at 85% -10%, rgba(20,241,217,0.12), transparent 60%),
+      radial-gradient(800px 500px at -10% 40%, rgba(0,184,169,0.08), transparent 60%),
+      radial-gradient(600px 400px at 50% 110%, rgba(20,241,217,0.08), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,h4{font-family:'Unbounded',sans-serif;line-height:1.1;letter-spacing:-0.02em}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+  /* HEADER */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    backdrop-filter:blur(14px);
+    background:rgba(5,18,26,0.6);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:var(--max);margin:0 auto;
+  }
+  .logo{
+    font-family:'Unbounded',sans-serif;font-weight:900;font-size:22px;
+    letter-spacing:0.08em;display:flex;align-items:center;gap:10px;
+  }
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;
+    box-shadow:0 0 24px var(--accent-glow);
+  }
+  .logo-mark svg{width:20px;height:20px}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{
+    font-size:14px;font-weight:500;color:var(--muted);
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--accent)}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:13px 24px;border-radius:999px;
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:14px;
+    letter-spacing:0.02em;text-transform:uppercase;
+    border:none;cursor:pointer;transition:all .25s;
+    text-decoration:none;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#04111a;
+    box-shadow:0 10px 30px -10px var(--accent-glow);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px -10px var(--accent-glow)}
+  .btn-ghost{
+    background:transparent;color:var(--text);
+    border:1px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .burger{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:8px}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding:140px 0 80px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 16px;border-radius:999px;
+    background:rgba(20,241,217,0.08);
+    border:1px solid var(--line);
+    font-size:13px;font-weight:500;color:var(--accent);
+    margin-bottom:28px;
+  }
+  .eyebrow .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 12px var(--accent);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:0.5;transform:scale(1.3)}
+  }
+  .hero h1{
+    font-size:clamp(44px,7vw,92px);
+    font-weight:900;
+    text-transform:uppercase;
+    margin-bottom:24px;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(135deg,var(--accent),#7fffe8);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    position:relative;display:inline-block;
+  }
+  .hero h1 .accent::after{
+    content:"";position:absolute;left:0;right:0;bottom:6px;height:6px;
+    background:var(--accent);opacity:0.3;border-radius:4px;
+  }
+  .hero p.lead{
+    font-size:clamp(16px,1.4vw,20px);
+    color:var(--muted);
+    max-width:540px;
+    margin-bottom:36px;
+  }
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+  .hero-stats{
+    display:flex;gap:40px;flex-wrap:wrap;
+    padding-top:32px;border-top:1px solid var(--line);
+  }
+  .stat-num{
+    font-family:'Unbounded',sans-serif;font-weight:900;
+    font-size:36px;color:var(--accent);
+  }
+  .stat-label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+
+  /* HERO VISUAL */
+  .hero-visual{
+    position:relative;aspect-ratio:1/1.1;
+    border-radius:28px;overflow:hidden;
+    background:linear-gradient(160deg,#0d2633,#05121a);
+    border:1px solid var(--line);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,0.8), 0 0 60px -20px var(--accent-glow);
+  }
+  .hero-visual::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(20,241,217,0.25), transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(0,184,169,0.2), transparent 50%);
+  }
+  .wave-scene{position:absolute;inset:0;overflow:hidden}
+  .wave-scene svg{position:absolute;bottom:0;left:0;width:100%;height:60%}
+  .surfer{
+    position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
+    width:140px;height:140px;
+    animation:float 4s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translate(-50%,-50%) rotate(-3deg)}
+    50%{transform:translate(-50%,-55%) rotate(3deg)}
+  }
+  .hero-badge{
+    position:absolute;bottom:24px;left:24px;right:24px;
+    padding:16px 20px;border-radius:14px;
+    background:rgba(5,18,26,0.7);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--line);
+    display:flex;align-items:center;gap:14px;
+  }
+  .hero-badge-icon{
+    width:42px;height:42px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;flex-shrink:0;
+  }
+  .hero-badge-text{font-size:13px;color:var(--muted)}
+  .hero-badge-text b{color:var(--text);display:block;font-size:15px;margin-bottom:2px}
+
+  /* SECTION BASE */
+  section{padding:100px 0;position:relative}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 64px}
+  .section-tag{
+    display:inline-block;font-size:13px;font-weight:600;
+    color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .section-title{
+    font-size:clamp(32px,4.5vw,56px);
+    font-weight:800;text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  .section-sub{color:var(--muted);font-size:17px}
+
+  /* LEVELS */
+  .levels{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .level-card{
+    position:relative;
+    padding:36px 32px;
+    border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--bg-2),var(--bg));
+    border:1px solid var(--line);
+    transition:all .35s;
+    overflow:hidden;
+  }
+  .level-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),transparent);
+    opacity:0;transition:opacity .3s;
+  }
+  .level-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(20,241,217,0.4);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6), 0 0 40px -15px var(--accent-glow);
+  }
+  .level-card:hover::before{opacity:1}
+  .level-card.featured{
+    border-color:rgba(20,241,217,0.4);
+    background:linear-gradient(180deg,rgba(20,241,217,0.08),var(--bg));
+  }
+  .level-card.featured::before{opacity:1}
+  .level-badge{
+    position:absolute;top:20px;right:20px;
+    padding:5px 12px;border-radius:999px;
+    font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+    background:var(--accent);color:#04111a;
+  }
+  .level-num{
+    font-family:'Unbounded',sans-serif;font-weight:900;
+    font-size:64px;line-height:1;
+    background:linear-gradient(135deg,var(--accent),transparent);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:8px;
+  }
+  .level-name{
+    font-size:14px;color:var(--accent);
+    text-transform:uppercase;letter-spacing:0.15em;font-weight:600;
+    margin-bottom:10px;
+  }
+  .level-title{
+    font-size:28px;font-weight:800;margin-bottom:16px;
+    text-transform:uppercase;
+  }
+  .level-desc{color:var(--muted);font-size:15px;margin-bottom:24px;min-height:72px}
+  .level-features{list-style:none;margin-bottom:28px}
+  .level-features li{
+    display:flex;align-items:flex-start;gap:12px;
+    padding:10px 0;font-size:14px;
+    border-bottom:1px dashed rgba(138,163,168,0.15);
+  }
+  .level-features li:last-child{border-bottom:none}
+  .level-features svg{
+    flex-shrink:0;width:18px;height:18px;color:var(--accent);margin-top:2px;
+  }
+  .level-price{
+    display:flex;align-items:baseline;gap:6px;margin-bottom:20px;
+  }
+  .level-price .from{font-size:13px;color:var(--muted)}
+  .level-price .amount{
+    font-family:'Unbounded',sans-serif;font-weight:800;
+    font-size:34px;color:var(--text);
+  }
+  .level-price .per{font-size:13px;color:var(--muted)}
+  .level-card .btn{width:100%;justify-content:center}
+
+  /* FEATURES */
+  .features{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  }
+  .feature{
+    padding:28px;border-radius:var(--radius);
+    background:var(--bg-2);border:1px solid var(--line);
+    transition:all .3s;
+  }
+  .feature:hover{border-color:rgba(20,241,217,0.3);transform:translateY(-4px)}
+  .feature-icon{
+    width:52px;height:52px;border-radius:14px;
+    background:rgba(20,241,217,0.1);
+    display:grid;place-items:center;margin-bottom:18px;
+    color:var(--accent);
+  }
+  .feature h4{font-size:18px;margin-bottom:8px;font-weight:700}
+  .feature p{color:var(--muted);font-size:14px}
+
+  /* DISCIPLINES */
+  .disc{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+    margin-bottom:80px;
+  }
+  .disc:last-child{margin-bottom:0}
+  .disc.reverse{direction:rtl}
+  .disc.reverse > *{direction:ltr}
+  .disc-visual{
+    aspect-ratio:4/3;border-radius:24px;overflow:hidden;
+    position:relative;
+    background:linear-gradient(135deg,var(--bg-3),var(--bg-2));
+    border:1px solid var(--line);
+  }
+  .disc-visual-inner{
+    position:absolute;inset:0;
+    display:grid;place-items:center;
+  }
+  .disc-visual svg{width:60%;height:60%;color:var(--accent);opacity:0.9}
+  .disc-tag{
+    display:inline-block;padding:6px 14px;border-radius:999px;
+    background:rgba(20,241,217,0.1);border:1px solid var(--line);
+    color:var(--accent);font-size:12px;font-weight:600;
+    letter-spacing:0.1em;text-transform:uppercase;margin-bottom:18px;
+  }
+  .disc h3{font-size:clamp(28px,3.5vw,42px);margin-bottom:18px;text-transform:uppercase}
+  .disc p{color:var(--muted);margin-bottom:20px;font-size:16px}
+  .disc-list{list-style:none;margin-bottom:28px}
+  .disc-list li{
+    display:flex;gap:12px;padding:8px 0;font-size:15px;
+  }
+  .disc-list li::before{
+    content:"→";color:var(--accent);font-weight:700;
+  }
+
+  /* INSTRUCTORS */
+  .instructors{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .coach{
+    padding:32px;border-radius:var(--radius);
+    background:var(--bg-2);border:1px solid var(--line);
+    text-align:center;transition:all .3s;
+  }
+  .coach:hover{border-color:rgba(20,241,217,0.3);transform:translateY(-4px)}
+  .coach-avatar{
+    width:110px;height:110px;border-radius:50%;
+    margin:0 auto 20px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;
+    font-family:'Unbounded',sans-serif;font-weight:900;font-size:42px;color:#04111a;
+    box-shadow:0 0 40px -10px var(--accent-glow);
+  }
+  .coach h4{font-size:20px;margin-bottom:4px}
+  .coach-role{color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px}
+  .coach p{color:var(--muted);font-size:14px}
+
+  /* TESTIMONIALS */
+  .testimonials{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .review{
+    padding:28px;border-radius:var(--radius);
+    background:var(--bg-2);border:1px solid var(--line);
+    position:relative;
+  }
+  .review::before{
+    content:"“";position:absolute;top:-10px;left:20px;
+    font-family:'Unbounded',sans-serif;font-size:80px;
+    color:var(--accent);opacity:0.3;line-height:1;
+  }
+  .review-text{font-size:15px;margin-bottom:20px;color:var(--text)}
+  .review-author{display:flex;align-items:center;gap:12px}
+  .review-avatar{
+    width:42px;height:42px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent-2),var(--accent));
+    display:grid;place-items:center;
+    font-weight:700;color:#04111a;font-size:16px;
+  }
+  .review-name{font-weight:600;font-size:14px}
+  .review-meta{font-size:12px;color:var(--muted)}
+  .stars{color:var(--accent);font-size:14px;margin-bottom:12px;letter-spacing:2px}
+
+  /* FAQ */
+  .faq-list{max-width:820px;margin:0 auto}
+  .faq-item{
+    border-bottom:1px solid var(--line);
+    padding:24px 0;
+  }
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;gap:20px;
+    cursor:pointer;font-weight:600;font-size:17px;
+    list-style:none;
+  }
+  .faq-q::-webkit-details-marker{display:none}
+  .faq-q::after{
+    content:"+";font-size:28px;color:var(--accent);
+    font-weight:300;transition:transform .3s;
+    flex-shrink:0;
+  }
+  details[open] .faq-q::after{transform:rotate(45deg)}
+  .faq-a{
+    color:var(--muted);font-size:15px;
+    padding-top:14px;max-width:90%;
+  }
+
+  /* CTA */
+  .cta-final{
+    position:relative;
+    padding:80px 48px;
+    border-radius:28px;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(20,241,217,0.2), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(0,184,169,0.15), transparent 50%),
+      linear-gradient(135deg,var(--bg-3),var(--bg-2));
+    border:1px solid var(--line);
+    text-align:center;
+    overflow:hidden;
+  }
+  .cta-final h2{
+    font-size:clamp(32px,5vw,56px);
+    text-transform:uppercase;margin-bottom:18px;
+  }
+  .cta-final p{color:var(--muted);font-size:18px;margin-bottom:32px;max-width:560px;margin-left:auto;margin-right:auto}
+  .cta-form{
+    display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;
+  }
+  .cta-form input{
+    flex:1;min-width:200px;
+    padding:16px 22px;border-radius:999px;
+    background:rgba(5,18,26,0.6);
+    border:1px solid var(--line);
+    color:var(--text);font-size:15px;font-family:inherit;
+    transition:border-color .2s;
+  }
+  .cta-form input:focus{outline:none;border-color:var(--accent)}
+  .cta-form input::placeholder{color:var(--muted)}
+
+  /* FOOTER */
+  footer{
+    padding:60px 0 30px;
+    border-top:1px solid var(--line);
+    margin-top:60px;
+  }
+  .footer-grid{
+    display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+    margin-bottom:40px;
+  }
+  .footer-col h5{
+    font-family:'Unbounded',sans-serif;font-size:14px;
+    text-transform:uppercase;letter-spacing:0.1em;
+    margin-bottom:18px;color:var(--accent);
+  }
+  .footer-col ul{list-style:none}
+  .footer-col li{margin-bottom:10px}
+  .footer-col a{color:var(--muted);font-size:14px;transition:color .2s}
+  .footer-col a:hover{color:var(--accent)}
+  .footer-about p{color:var(--muted);font-size:14px;margin-top:14px;max-width:340px}
+  .socials{display:flex;gap:10px;margin-top:18px}
+  .socials a{
+    width:40px;height:40px;border-radius:10px;
+    background:var(--bg-2);border:1px solid var(--line);
+    display:grid;place-items:center;
+    transition:all .2s;
+  }
+  .socials a:hover{background:var(--accent);color:#04111a;border-color:var(--accent)}
+  .socials svg{width:18px;height:18px}
+  .footer-bottom{
+    padding-top:24px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    color:var(--muted);font-size:13px;
+  }
+
+  /* WAVE DIVIDER */
+  .wave-divider{
+    position:absolute;left:0;right:0;height:80px;overflow:hidden;
+    pointer-events:none;
+  }
+  .wave-divider.top{top:-1px}
+  .wave-divider.bottom{bottom:-1px;transform:rotate(180deg)}
+  .wave-divider svg{width:100%;height:100%}
+
+  /* RESPONSIVE */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-visual{max-width:480px;margin:0 auto}
+    .levels,.features,.instructors,.testimonials{grid-template-columns:1fr}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .disc{grid-template-columns:1fr;gap:30px}
+    .disc.reverse{direction:ltr}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+    .nav-links{
+      position:fixed;top:66px;left:0;right:0;
+      flex-direction:column;gap:0;
+      background:var(--bg-2);
+      border-bottom:1px solid var(--line);
+      padding:20px 24px;
+      transform:translateY(-120%);transition:transform .3s;
+    }
+    .nav-links.open{transform:translateY(0)}
+    .nav-links a{padding:12px 0;border-bottom:1px solid var(--line);width:100%}
+    .nav-links a:last-child{border-bottom:none}
+    .burger{display:block}
+    .nav .btn{display:none}
+    section{padding:70px 0}
+  }
+  @media (max-width:560px){
+    .features{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .hero-stats{gap:24px}
+    .cta-final{padding:50px 24px}
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .hero-grid > *{animation:fadeUp .8s ease-out backwards}
+  .hero-grid > :nth-child(2){animation-delay:.2s}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#04111a" stroke-width="2.5" stroke-linecap="round">
+          <path d="M3 12c3-4 6-4 9 0s6 4 9 0"/>
+          <path d="M3 17c3-4 6-4 9 0s6 4 9 0" opacity="0.5"/>
+        </svg>
+      </span>
+      ВОЛНА
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#levels">Уровни</a>
+      <a href="#disciplines">Направления</a>
+      <a href="#team">Команда</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#cta" class="btn btn-primary">Записаться</a>
+    <button class="burger" id="burger" aria-label="Меню">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Набор открыт · Сезон 2026
+        </div>
+        <h1>
+          Волна не&nbsp;ждёт.<br>
+          <span class="accent">Поймай свою.</span>
+        </h1>
+        <p class="lead">
+          Школа сёрфинга и SUP «ВОЛНА» — для тех, кто устал стоять на берегу. Учим кататься с нуля до больших волн. Без пафоса, без страха, по-настоящему.
+        </p>
+        <div class="hero-cta">
+          <a href="#levels" class="btn btn-primary">
+            Выбрать уровень
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#disciplines" class="btn btn-ghost">Что мы катаем</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">8+</div>
+            <div class="stat-label">лет в воде</div>
+          </div>
+          <div>
+            <div class="stat-num">3 200</div>
+            <div class="stat-label">учеников</div>
+          </div>
+          <div>
+            <div class="stat-num">12</div>
+            <div class="stat-label">инструкторов ISA</div>
+          </div>
+          <div>
+            <div class="stat-num">4.9</div>
+            <div class="stat-label">средний рейтинг</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="wave-scene">
+          <svg viewBox="0 0 400 400" preserveAspectRatio="none" style="opacity:0.4">
+            <defs>
+              <linearGradient id="wg" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#14f1d9"/>
+                <stop offset="100%" stop-color="#00b8a9" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,200 Q100,120 200,200 T400,200 L400,400 L0,400 Z" fill="url(#wg)"/>
+          </svg>
+          <svg class="surfer" viewBox="0 0 200 200" fill="none">
+            <!-- доска -->
+            <ellipse cx="100" cy="130" rx="70" ry="10" fill="#14f1d9" opacity="0.9"/>
+            <ellipse cx="100" cy="128" rx="65" ry="6" fill="#7fffe8"/>
+            <!-- фигура -->
+            <circle cx="100" cy="70" r="14" fill="#e6f7f5"/>
+            <path d="M100 84 L100 115" stroke="#e6f7f5" stroke-width="8" stroke-linecap="round"/>
+            <path d="M100 95 L75 110" stroke="#e6f7f5" stroke-width="7" stroke-linecap="round"/>
+            <path d="M100 95 L130 85" stroke="#e6f7f5" stroke-width="7" stroke-linecap="round"/>
+            <path d="M100 115 L85 135" stroke="#e6f7f5" stroke-width="7" stroke-linecap="round"/>
+            <path d="M100 115 L115 135" stroke="#e6f7f5" stroke-width="7" stroke-linecap="round"/>
+            <!-- брызги -->
+            <circle cx="40" cy="150" r="3" fill="#14f1d9" opacity="0.7"/>
+            <circle cx="160" cy="155" r="4" fill="#14f1d9" opacity="0.6"/>
+            <circle cx="30" cy="165" r="2" fill="#7fffe8" opacity="0.8"/>
+            <circle cx="170" cy="140" r="2" fill="#7fffe8" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#04111a" stroke-width="2.5" stroke-linecap="round">
+              <path d="M12 2L15 8l6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/>
+            </svg>
+          </div>
+          <div class="hero-badge-text">
+            <b>Сертификат ISA</b>
+            Международная федерация сёрфинга
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Почему мы</div>
+      <h2 class="section-title">Не просто школа.<br>Твой вход в стихию.</h2>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2L15 8l6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/>
+          </svg>
+        </div>
+        <h4>Сертифицированные коучи</h4>
+        <p>Все инструкторы с лицензией ISA и опытом от 5 лет. Учим по международной методике.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
+        <h4>Гарантия прогресса</h4>
+        <p>Встанешь на доску на первом занятии или вернём деньги. Без условий и подвохов.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+        </div>
+        <h4>Гибкий график</h4>
+        <p>Утро, день, закат — выбирай время. Группы до 6 человек или индивидуально.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <h4>Лучшие споты</h4>
+        <p>Катаем на Сочи, Шри-Ланке, Бали, Португалии. Подбираем волну под твой уровень.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVELS -->
+<section id="levels">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Программы обучения</div>
+      <h2 class="section-title">Три уровня.<br>Одна цель — стихия.</h2>
+      <p class="section-sub">От первого баланса на доске до фрирайда на больших волнах. Выбери, где ты сейчас, — мы покажем, где ты можешь быть.</p>
+    </div>
+    <div class="levels">
+
+      <!-- NEWBIE -->
+      <div class="level-card">
+        <div class="level-num">01</div>
+        <div class="level-name">Новичок</div>
+        <h3 class="level-title">Первая волна</h3>
+        <p class="level-desc">Для тех, кто никогда не стоял на доске. За 2 дня — с нуля до самостоятельного заезда на белой воде.</p>
+        <ul class="level-features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            4 занятия по 2 часа в воде
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Теория безопасности и океана
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Всё оборудование включено
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Фото и видео сессии
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Группа до 6 человек
+          </li>
+        </ul>
+        <div class="level-price">
+          <span class="from">от</span>
+          <span class="amount">12 900 ₽</span>
+          <span class="per">/ 2 дня</span>
+        </div>
+        <a href="#cta" class="btn btn-ghost">Начать с нуля</a>
+      </div>
+
+      <!-- PROGRESS -->
+      <div class="level-card featured">
+        <div class="level-badge">Хит</div>
+        <div class="level-num">02</div>
+        <div class="level-name">Прогресс</div>
+        <h3 class="level-title">Укрощение</h3>
+        <p class="level-desc">Уже стоишь на доске? Научим читать волну, разворачиваться и ловить зелёную воду. 5 дней до нового уровня.</p>
+        <ul class="level-features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            8 занятий + 2 SUP-сессии
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Техника take-off и разворотов
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Разбор на видео с инструктором
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Выход на зелёную волну
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Группа до 4 человек
+          </li>
+        </ul>
+        <div class="level-price">
+          <span class="from">от</span>
+          <span class="amount">29 900 ₽</span>
+          <span class="per">/ 5 дней</span>
+        </div>
+        <a href="#cta" class="btn btn-primary">Встать на волну</a>
+      </div>
+
+      <!-- PRO -->
+      <div class="level-card">
+        <div class="level-num">03</div>
+        <div class="level-name">Про</div>
+        <h3 class="level-title">Стихия</h3>
+        <p class="level-desc">Для тех, кто хочет больше. Индивидуальная программа, большие волны, фрирайд и подготовка к соревнованиям.</p>
+        <ul class="level-features">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Индивидуальный коуч 1-на-1
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Короткие доски и big wave
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Продвинутые манёвры: cutback, floater
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Физподготовка и дыхание
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Выезды на мировые споты
+          </li>
+        </ul>
+        <div class="level-price">
+          <span class="from">от</span>
+          <span class="amount">8 500 ₽</span>
+          <span class="per">/ занятие</span>
+        </div>
+        <a href="#cta" class="btn btn-ghost">Стать стихией</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINES -->
+<section id="disciplines">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Направления</div>
+      <h2 class="section-title">Сёрф и SUP.<br>Два стиля — одна вода.</h2>
+    </div>
+
+    <div class="disc">
+      <div class="disc-visual">
+        <div class="disc-visual-inner">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 140 Q60 100 100 140 T180 140" stroke-width="3"/>
+            <path d="M20 160 Q60 130 100 160 T180 160" opacity="0.5"/>
+            <ellipse cx="100" cy="130" rx="50" ry="6" fill="currentColor" opacity="0.3"/>
+            <circle cx="100" cy="90" r="10" fill="currentColor"/>
+            <path d="M100 100 L100 125" stroke-width="4"/>
+            <path d="M100 108 L80 118" stroke-width="3"/>
+            <path d="M100 108 L120 98" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="disc-tag">Surf</div>
+        <h3>Сёрфинг</h3>
+        <p>Классика. Доска, волна, ты. Учим чувствовать океан, читать свелл и ловить ту самую — идеальную — волну. От мягкого лонгборда до короткой доски.</p>
+        <ul class="disc-list">
+          <li>Soft-top, longboard, fish, shortboard</li>
+          <li>Белая вода → зелёная волна → риф</li>
+          <li>Индивидуально и в мини-группах</li>
+          <li>Видеоразбор каждой сессии</li>
+        </ul>
+        <a href="#levels" class="btn btn-ghost">Выбрать программу</a>
+      </div>
+    </div>
+
+    <div class="disc reverse">
+      <div class="div disc-visual">
+        <div class="disc-visual-inner">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <ellipse cx="100" cy="150" rx="70" ry="8" fill="currentColor" opacity="0.3"/>
+            <ellipse cx="100" cy="148" rx="65" ry="5" fill="currentColor" opacity="0.5"/>
+            <rect x="97" y="60" width="6" height="90" fill="currentColor"/>
+            <circle cx="100" cy="55" r="8" fill="currentColor"/>
+            <path d="M100 100 L85 115" stroke-width="3"/>
+            <path d="M100 100 L115 115" stroke-width="3"/>
+            <path d="M20 165 Q60 155 100 165 T180 165" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="disc-tag">SUP</div>
+        <h3>SUP-бординг</h3>
+        <p>Stand Up Paddle — сёрф на весле. Спокойнее, доступнее, но не менее круто. Идеально для первого знакомства с водой, фитнеса и прогулок по лагунам.</p>
+        <ul class="disc-list">
+          <li>SUP-сёрф на волне и flat-water</li>
+          <li>SUP-yoga на рассвете</li>
+          <li>Прогулки и туры по живописным местам</li>
+          <li>Всё оборудование входит в стоимость</li>
+        </ul>
+        <a href="#levels" class="btn btn-ghost">Попробовать SUP</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Команда</div>
+      <h2 class="section-title">Те, кто научит<br>не бояться воды.</h2>
+      <p class="section-sub">Наши инструкторы — не просто тренеры. Это люди, которые живут в океане и знают его как свой двор.</p>
+    </div>
+    <div class="instructors">
+      <div class="coach">
+        <div class="coach-avatar">АК</div>
+        <h4>Артём Крылов</h4>
+        <div class="coach-role">Head Coach · ISA Level 2</div>
+        <p>12 лет в сёрфе. Катал на Бали, Шри-Ланке, Португалии. Готовит спортсменов к международным стартам.</p>
+      </div>
+      <div class="coach">
+        <div class="coach-avatar">МС</div>
+        <h4>Мария Соколова</h4>
+        <div class="coach-role">SUP Coach · Yoga Teacher</div>
+        <p>8 лет в воде. Ведёт SUP-йогу на рассвете и учит чувствовать баланс — на доске и в жизни.</p>
+      </div>
+      <div class="coach">
+        <div class="coach-avatar">ДВ</div>
+        <h4>Даниил Волков</h4>
+        <div class="coach-role">Pro Coach · Big Wave</div>
+        <p>10 лет в сёрфе, финалист Russian Surf League. Специализация — короткие доски и большие волны.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Отзывы</div>
+      <h2 class="section-title">Они уже поймали<br>свою волну.</h2>
+    </div>
+    <div class="testimonials">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Приехала в Сочи «просто посмотреть на море» — уехала сёрфером. За 5 дней на программе «Прогресс» встала на зелёную волну. Эмоции — на весь год вперёд!</p>
+        <div class="review-author">
+          <div class="review-avatar">А</div>
+          <div>
+            <div class="review-name">Алина, 23</div>
+            <div class="review-meta">Москва · Прогресс</div>
+          </div>
+        </div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Боялся воды с детства. Ребята из ВОЛНЫ так объяснили и так поддержали, что через 2 часа уже сам стоял на доске. Это магия, не иначе.</p>
+        <div class="review-author">
+          <div class="review-avatar">К</div>
+          <div>
+            <div class="review-name">Кирилл, 19</div>
+            <div class="review-meta">СПб · Новичок</div>
+          </div>
+        </div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Ходил на SUP-йогу на рассвете — это что-то невероятное. Тихий океан, солнце, баланс. Мария — топ-коуч, очень чутко ведёт. Вернусь ещё.</p>
+        <div class="review-author">
+          <div class="review-avatar">Е</div>
+          <div>
+            <div class="review-name">Егор, 28</div>
+            <div class="review-meta">Казань · SUP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Частые вопросы</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-q">Нужно ли уметь плавать, чтобы заниматься?</summary>
+        <div class="faq-a">Базовые навыки плавания желательны, но не обязательны для старта. На занятиях ты всё равно будешь в лайкре и с доской — она отлично держит. Для программ «Про» и big wave уверенное плавание обязательно.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">С какого возраста можно к вам приходить?</summary>
+        <div class="faq-a">Принимаем с 12 лет в сопровождении родителя или с письменного согласия. Для детей 12–16 — отдельные детские группы с увеличенным количеством инструкторов.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Что входит в стоимость занятия?</summary>
+        <div class="faq-a">Всё оборудование (доска, лайкра/гидрик, воск, лиш), работа инструктора, фото и видео с сессии, доступ в душ и раздевалку. Трансфер и проживание — отдельно, но мы поможем организовать.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Что если будет плохая погода или нет волны?</summary>
+        <div class="faq-a">Океан — штука капризная. Если волна не подходит под твой уровень — переносим занятие на другой день или заменяем на SUP-сессию. Деньги не сгорают.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Где вы катаете?</summary>
+        <div class="faq-a">Основная база — Сочи (Имеретинка, Хоста). В межсезон — выездные лагеря на Бали, Шри-Ланке, Канарских островах и в Португалии. Следите за анонсами в Telegram.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Можно ли прийти без компании?</summary>
+        <div class="faq-a">Конечно! Большинство учеников приходят в одиночку и уходят с новой тусовкой. В группах всегда атмосфера вайба — проверено.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-final">
+      <h2>Готов поймать<br>свою волну?</h2>
+      <p>Оставь телефон — перезвоним в течение 15 минут, подберём программу и ответим на все вопросы. Без спама и навязчивости.</p>
+      <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Спасибо! Скоро позвоним 🤙'; this.querySelector('input').value='';">
+        <input type="tel" placeholder="+7 (___) ___-__-__" required>
+        <button type="submit" class="btn btn-primary">Записаться</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <a href="#" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#04111a" stroke-width="2.5" stroke-linecap="round">
+              <path d="M3 12c3-4 6-4 9 0s6 4 9 0"/>
+              <path d="M3 17c3-4 6-4 9 0s6 4 9 0" opacity="0.5"/>
+            </svg>
+          </span>
+          ВОЛНА
+        </a>
+        <p>Школа сёрфинга и SUP-бординга. Учим кататься с 2018 года. Сочи · Бали · Шри-Ланка · Португалия.</p>
+        <div class="socials">
+          <a href="#" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5L2.5 12l5 2 2 6 3-4 5 4 4-15.5z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C16 5 12 5 12 5s-4 0-7.1.1c-.4.1-1.3.1-2.1.9C2.2 6.6 2 8 2 8s-.2 1.7-.2 3.4v1.7C1.8 14.8 2 16.5 2 16.5s.2 1.4.8 2c.8.8 1.8.8 2.3.9C6.9 19.5 12 19.5 12 19.5s4 0 7.1-.1c.4-.1 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.7.2-3.4v-1.7C22.2 9.7 22 8 22 8zM10 15V9l5 3-5 3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Программы</h5>
+        <ul>
+          <li><a href="#levels">Новичок</a></li>
+          <li><a href="#levels">Прогресс</a></li>
+          <li><a href="#levels">Про</a></li>
+          <li><a href="#disciplines">SUP</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Школа</h5>
+        <ul>
+          <li><a href="#team">Команда</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Блог</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Контакты</h5>
+        <ul>
+          <li><a href="tel:+78001234567">+7 800 123-45-67</a></li>
+          <li><a href="mailto:hi@volna.surf">hi@volna.surf</a></li>
+          <li>Сочи, Имеретинка</li>
+          <li>Ежедневно 8:00–21:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2018–2026 Школа сёрфинга «ВОЛНА». Все права на волны — у океана.</div>
+      <div><a href="#">Политика конфиденциальности</a> · <a href="#">Оферта</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Мобильное меню
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+
+</body>
+</html>
